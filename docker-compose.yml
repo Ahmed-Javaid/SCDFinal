@@ -1,0 +1,43 @@
+services:
+  auth-service:
+    build: ./auth-service
+    container_name: auth-service
+    network_mode: host
+    restart: unless-stopped
+
+  patient-service:
+    build: ./patient-service
+    container_name: patient-service
+    network_mode: host
+    restart: unless-stopped
+
+  doctor-service:
+    build: ./doctor-service
+    container_name: doctor-service
+    network_mode: host
+    restart: unless-stopped
+
+  appointment-service:
+    build: ./appointment-service
+    container_name: appointment-service
+    network_mode: host
+    restart: unless-stopped
+    depends_on:
+      - notification-service
+
+  notification-service:
+    build: ./notification-service
+    container_name: notification-service
+    network_mode: host
+    restart: unless-stopped
+
+  api-gateway:
+    build: ./api-gateway
+    container_name: api-gateway
+    network_mode: host
+    restart: unless-stopped
+    depends_on:
+      - auth-service
+      - patient-service
+      - doctor-service
+      - appointment-service
